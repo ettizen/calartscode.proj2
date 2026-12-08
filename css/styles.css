@@ -1,0 +1,482 @@
+:root {
+	--black: #000000;
+	--card: #1B1B1B;
+	--desk: #262626;
+	--accent: #FAFFB7;
+	--white: #ffffff;
+	--script: "Borel", "Comic Sans MS", cursive;
+	--body: "Anaheim", -apple-system, system-ui, sans-serif;
+
+	--ease: cubic-bezier(.2, .8, .3, 1);
+}
+
+/* 1. Default styles */
+html,
+body {
+	overflow-x: clip;	
+}
+body {
+	font-family: var(--body);
+	-webkit-font-smoothing: antialiased;
+}
+
+.collection {
+	list-style: none;
+}
+
+.item a {
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+}
+.item a:focus {
+	outline: none;
+}
+.item a:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+	border-radius: 8px;
+}
+
+
+.art {
+	position: relative;
+	transition: scale .3s var(--ease);
+}
+.art img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	transition: opacity .3s ease, filter .35s ease;
+}
+.opened {
+	opacity: 0;
+}
+
+.comics     { --flood: #F5B82E; --ink: #1B1B1B; --tilt: -6deg; }
+.alien      { --flood: #F7A1CB; --ink: #1B1B1B; --tilt: 7deg; }
+.digicam    { --flood: #1E2F8F; --ink: #FFFFFF; --tilt: -7deg; }
+.bubbles    { --flood: #FF7A2F; --ink: #1B1B1B; --tilt: -14deg; }
+.celsius    { --flood: #0B6E6B; --ink: #EFFFFA; --tilt: 4deg; }
+.headphones { --flood: #1B1B1B; --ink: #D9B36A; --tilt: 9deg; }
+.cards      { --flood: #C8351F; --ink: #F6EBD3; --tilt: -6deg; }
+.xylitol    { --flood: #FFD9D2; --ink: #A61E3C; --tilt: 5deg; }
+.mouse      { --flood: #B7A6F2; --ink: #1B1B1B; --tilt: 6deg; }
+.blanket    { --flood: #101B3D; --ink: #5BE0A0; --tilt: -4deg; }
+.napkin     { --flood: #5A1E2B; --ink: #F1E9DA; --tilt: 4deg; }
+.posters    { --flood: #D12FA6; --ink: #111111; --tilt: 0deg; }
+
+
+/* 2. Mobile layout */
+
+@media (max-width: 699.98px) {
+
+	body {
+		background: var(--black);
+		color: var(--white);
+	}
+
+	/* the cover of the deck */
+	.masthead {
+		position: sticky;
+		top: 0;
+		height: 100svh;
+		display: grid;
+		grid-template-rows: 1fr auto auto;
+		gap: 18px;
+		padding: 22px 22px 36px;
+	}
+	.byline {
+		font-size: 15px;
+	}
+	h1 {
+		font: 400 clamp(48px, 16vw, 110px)/1.28 var(--script);
+		padding-top: .2em;	/* Borel sits low in its line box */
+		color: var(--accent);
+	}
+	.lede {
+		max-width: 24ch;
+		font-size: 17px;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, .72);
+	}
+	.lede-medium,
+	.lede-large {
+		display: none;
+	}
+
+	.collection {
+		display: grid;
+		grid-template-columns: 1fr;
+	}
+
+	.item {
+		position: sticky;
+		top: 0;
+		height: 100svh;
+		overflow: hidden;
+		background: var(--flood);
+		color: var(--ink);
+		border-radius: 28px 28px 0 0;
+		box-shadow: 0 -10px 28px rgba(0, 0, 0, .28);
+	}
+
+
+	.item a {
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: auto minmax(0, 1fr) auto;
+		height: 100%;
+		padding: 18px 22px 36px;
+	}
+	.number {
+		grid-area: 1 / 1;
+		font: 800 min(44vw, 30svh)/.8 var(--body);
+		letter-spacing: -.03em;
+	}
+	.art {
+		grid-area: 1 / 1 / 3 / 2;	/* overlaps the number */
+		margin: min(17vw, 11svh) 3vw 3svh;
+		rotate: var(--tilt);
+	}
+	.art img {
+		filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .32));
+	}
+	/* the blanket is wide and flat, so let it spill off both edges of the card */
+	.blanket .art {
+		margin-inline: -12vw;
+	}
+	/* the napkin is square, so its box is too */
+	.napkin .art {
+		aspect-ratio: 1;
+		align-self: center;
+	}
+	.caption {
+		grid-row: 3;
+	}
+	.title {
+		font: 400 clamp(28px, 8.5vw, 60px)/1.3 var(--script);
+		padding-top: .2em;	/* Borel sits low in its line box */
+		text-wrap: balance;
+	}
+	.note {
+		max-width: 30ch;
+		margin-top: 12px;
+		font-size: 16px;
+		line-height: 1.45;
+	}
+
+	.colophon {
+		position: relative;
+		display: grid;
+		gap: 6px;
+		padding: 56px 22px 64px;
+		background: var(--black);
+		font-size: 15px;
+		line-height: 1.5;
+		color: rgba(255, 255, 255, .72);
+	}
+}
+
+@media (max-width: 699.98px) and (max-height: 480px) {
+	.masthead,
+	.item {
+		position: relative;
+		height: auto;
+		min-height: 100svh;
+	}
+	.art {
+		min-height: 60svh;
+	}
+}
+
+
+/* 3. Medium layout */
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+
+	body {
+		background-color: var(--accent);
+		background-image: radial-gradient(circle, rgba(0, 0, 0, .2) 1.6px, transparent 2.2px);
+		background-size: 30px 30px;
+		color: var(--black);
+	}
+	.page {
+		padding: 0 36px;
+	}
+
+	.masthead {
+		display: grid;
+		grid-template-columns: 1fr minmax(0, 23ch);
+		align-items: end;
+		gap: 10px 32px;
+		padding: 52px 0 26px;
+		border-bottom: 4px solid var(--black);
+	}
+	.byline {
+		grid-column: 1 / -1;
+		font-size: 15px;
+	}
+	h1 {
+		font: 400 clamp(42px, 6.6vw, 72px)/1.28 var(--script);
+		padding-top: .2em;	
+	}
+	.lede {
+		font-size: 16px;
+		line-height: 1.45;
+		padding-bottom: 6px;
+	}
+	.lede-small,
+	.lede-large {
+		display: none;
+	}
+
+	.collection {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 40px 20px;
+		padding: 44px 0 72px;
+	}
+
+
+	.alien      { order: 1; }
+	.bubbles    { order: 2; }
+	.celsius    { order: 3; }
+	.headphones { order: 4; }
+	.cards      { order: 5; }
+	.digicam    { order: 6; }
+	.posters    { order: 7; }
+	.mouse      { order: 8; }
+	.napkin     { order: 9; }
+	.xylitol    { order: 10; }
+	.blanket    { order: 11; }
+	.comics     { order: 12; }
+
+	.item a {
+		display: grid;
+		grid-template-rows: auto auto;
+		justify-items: center;
+		gap: 16px;
+	}
+	.art {
+		width: 100%;
+		aspect-ratio: 1;
+	}
+
+	.art img {
+		filter: brightness(0);
+	}
+	/* the real object returns to its spot */
+	.item a:is(:hover, :focus-visible) .art img {
+		filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .3));
+	}
+
+
+	.title {
+		position: relative;	
+		padding: 7px 11px;
+		border-radius: 4px;
+		background: var(--black);
+		color: var(--accent);
+		padding-top: 10px;	
+		font: 400 14px/1.5 var(--script);
+		text-align: center;
+	}
+	.number,
+	.note {
+		display: none;
+	}
+
+	.colophon {
+		display: flex;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 18px 0 40px;
+		border-top: 4px solid var(--black);
+		font-size: 15px;
+	}
+}
+
+
+/* 4. Large layout */
+
+@media (min-width: 1100px) {
+
+	:root {
+		--u: min(3.45vw, 6svh);
+	}
+
+	body {
+		display: grid;
+		place-items: center;
+		min-height: 100svh;
+		background-color: var(--desk);
+		background-image: radial-gradient(rgba(255, 255, 255, .075) 1px, transparent 1.5px);
+		background-size: 22px 22px;
+		color: var(--white);
+	}
+	.page {
+		position: relative;
+		width: calc(var(--u) * 28);
+		padding: calc(var(--u) * .5) 0;
+	}
+
+	/* the title is a sticky note */
+	.masthead {
+		position: absolute;
+		left: calc(var(--u) * .2);
+		top: calc(var(--u) * 1.1);
+		z-index: 1;
+		width: calc(var(--u) * 4.7);
+		aspect-ratio: 1;
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		padding: calc(var(--u) * .4);
+		background: var(--accent);
+		color: var(--black);
+		rotate: -3deg;
+		box-shadow: 0 calc(var(--u) * .25) calc(var(--u) * .4) rgba(0, 0, 0, .45);
+	}
+	.byline {
+		font-size: calc(var(--u) * .26);
+	}
+	h1 {
+		align-self: center;
+		font: 400 calc(var(--u) * .74)/1.28 var(--script);
+		padding-top: calc(var(--u) * .3);	/* Borel sits low in its line box */
+	}
+	.lede {
+		font-size: calc(var(--u) * .26);
+		line-height: 1.4;
+	}
+	.lede-small,
+	.lede-medium {
+		display: none;
+	}
+
+	.collection {
+		display: grid;
+		grid-template-columns: repeat(28, var(--u));
+		grid-auto-rows: var(--u);
+		padding-bottom: calc(var(--u) * 1.6);
+	}
+
+
+	.comics     { grid-area:  2 /  6 / span 5 / span 6; }
+	.alien      { grid-area:  1 / 12 / span 5 / span 2; }
+	.digicam    { grid-area:  2 / 15 / span 4 / span 4; }
+	.bubbles    { grid-area:  1 / 19 / span 5 / span 2; }
+	.posters    { grid-area:  1 / 22 / span 6 / span 6; }
+	.napkin     { grid-area:  8 /  1 / span 4 / span 4; }
+	.celsius    { grid-area:  8 /  5 / span 5 / span 3; }
+	.blanket    { grid-area:  9 /  8 / span 4 / span 6; }
+	.headphones { grid-area:  8 / 14 / span 5 / span 5; }
+	.mouse      { grid-area:  8 / 19 / span 4 / span 3; }
+	.cards      { grid-area:  9 / 23 / span 4 / span 3; }
+	.xylitol    { grid-area:  9 / 26 / span 3 / span 3; }
+
+	.item {
+		position: relative;
+	}
+
+	.item:has(a:is(:hover, :focus-visible)) {
+		z-index: 5;
+	}
+	.item a {
+		display: block;
+		position: relative;
+		height: 100%;
+	}
+	.art {
+		position: absolute;
+		inset: 0;
+		rotate: var(--tilt);
+	}
+	.art img {
+		filter: drop-shadow(0 calc(var(--u) * .2) calc(var(--u) * .28) rgba(0, 0, 0, .5));
+	}
+
+	.headphones .art img {
+		filter: drop-shadow(0 0 1px rgba(255, 255, 255, .4)) drop-shadow(0 calc(var(--u) * .2) calc(var(--u) * .28) rgba(0, 0, 0, .5));
+	}
+
+	.number {
+		display: none;
+	}
+
+	.caption {
+		position: absolute;
+		left: 50%;
+		top: 100%;
+		translate: -50% 0;
+		width: calc(100% + var(--u));
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);	
+		text-align: center;
+	}
+	.title {
+		rotate: -2deg;
+		padding-top: calc(var(--u) * .34);
+		font: 400 calc(var(--u) * .42)/1.45 var(--script);
+		color: var(--accent);
+	}
+
+	.note {
+		width: max-content;
+		max-width: calc(var(--u) * 5.6);
+		margin-top: calc(var(--u) * .1);
+		padding: calc(var(--u) * .22) calc(var(--u) * .3);
+		border-radius: calc(var(--u) * .2);
+		background: rgba(0, 0, 0, .92);
+		font-size: max(12px, calc(var(--u) * .27));
+		line-height: 1.45;
+		color: rgba(255, 255, 255, .86);
+		opacity: 0;
+		translate: 0 calc(var(--u) * .15);
+		pointer-events: none;
+		transition: opacity .3s ease, translate .3s var(--ease);
+	}
+	
+	.napkin .caption,
+	.cards .caption,
+	.xylitol .caption {
+		width: 100%;
+	}
+	.napkin .note  { justify-self: start; }
+	.xylitol .note { justify-self: end; }
+
+	.item a:is(:hover, :focus-visible) .note {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	.colophon {
+		display: flex;
+		justify-content: space-between;
+		padding-top: calc(var(--u) * .6);
+		font-size: max(12px, calc(var(--u) * .26));
+		color: rgba(255, 255, 255, .5);
+	}
+}
+
+
+/* 5. HOVERS */
+
+/* objects with a second photo: comics, alien, digicam, headphones,
+   F*Words cards, xylitol candy, posters */
+.item a:is(:hover, :focus-visible) .art:has(.opened) .closed {
+	opacity: 0;
+}
+.item a:is(:hover, :focus-visible) .opened {
+	opacity: 1;
+}
+
+/* objects with one photo: bubbles, Celsius, mouse, blanket, napkin */
+.item a:is(:hover, :focus-visible) .art:not(:has(.opened)) {
+	scale: 1.06;
+}
+
+.cards .opened {
+	scale: 1.45;
+}
